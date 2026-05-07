@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ajakan Mabar ML</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #4facfe, #ff6ec7);
+      overflow:hidden;
+    }
+
+    .container{
+      width:90%;
+      max-width:500px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius:25px;
+      padding:40px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      color:white;
+      position:relative;
+    }
+
+    h1{
+      font-size:32px;
+      margin-bottom:15px;
+      text-shadow:2px 2px 5px rgba(0,0,0,0.3);
+    }
+
+    p{
+      font-size:18px;
+      margin-bottom:30px;
+    }
+
+    .sticker{
+      font-size:70px;
+      margin-bottom:15px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    .buttons{
+      position:relative;
+      height:120px;
+    }
+
+    button{
+      border:none;
+      padding:15px 30px;
+      font-size:18px;
+      border-radius:15px;
+      cursor:pointer;
+      transition:0.3s;
+      position:absolute;
+    }
+
+    #yesBtn{
+      background:#00c3ff;
+      color:white;
+      left:25%;
+    }
+
+    #yesBtn:hover{
+      transform:scale(1.1);
+      background:#009dff;
+    }
+
+    #noBtn{
+      background:#ff4fa3;
+      color:white;
+      right:25%;
+    }
+
+    #message{
+      margin-top:20px;
+      font-size:22px;
+      font-weight:bold;
+      color:#fff;
+      text-shadow:1px 1px 4px black;
+      min-height:40px;
+    }
+
+    .floating{
+      position:absolute;
+      font-size:30px;
+      animation: float 5s linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) rotate(0deg);
+      }
+      100%{
+        transform:translateY(-120vh) rotate(360deg);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="sticker">🎮💖</div>
+
+    <h1>AYO MABAR ML!</h1>
+
+    <p>
+      Kamu mau mabar Mobile Legends sama aku gak? 😆
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">YA 😍</button>
+      <button id="noBtn">TIDAK 😅</button>
+    </div>
+
+    <div id="message"></div>
+  </div>
+
+  <script>
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Tombol tidak kabur
+    noBtn.addEventListener("mouseover", () => {
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+    });
+
+    // Tombol ya
+    yesBtn.addEventListener("click", () => {
+      message.innerHTML = "YEAYYY 🎉 Gas push rank sekarang juga! 🔥";
+      createConfetti();
+    });
+
+    // Efek stiker melayang
+    function createConfetti(){
+
+      for(let i=0; i<25; i++){
+
+        const sticker = document.createElement("div");
+
+        sticker.classList.add("floating");
+
+        const emojis = ["🎮","💖","🔥","✨","🏆","😆","💙"];
+
+        sticker.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+
+        sticker.style.left = Math.random() * 100 + "vw";
+
+        sticker.style.animationDuration = (Math.random()*3 + 2) + "s";
+
+        document.body.appendChild(sticker);
+
+        setTimeout(() => {
+          sticker.remove();
+        }, 5000);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
